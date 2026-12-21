@@ -110,6 +110,7 @@ body.con-notas .lamina.activa .notas { display: block; position: absolute; left:
 /* widget: 1000 personas */
 .mil { display: grid; grid-template-columns: 1.25fr 1fr; gap: 50px; align-items: center; flex: 1; }
 .mil canvas { width: 100%; border-radius: 10px; background: var(--papel); }
+.mil.roc { grid-template-columns: 2.1fr 1fr; gap: 40px; }
 .control { margin-bottom: 26px; }
 .control label { display: flex; justify-content: space-between; font-size: 30px; }
 .control output { font-weight: 700; color: var(--navy); }
@@ -6494,6 +6495,150 @@ function widgetMil(raiz) {
 }
 
 document.querySelectorAll('[data-widget="mil"]').forEach(widgetMil);
+
+// --- umbral: decisión de mínimo riesgo con prevalencia y costos ------------------------
+// Dos gaussianas (sanos/enfermos) con la misma σ. Se dibujan λ_FP·p(x|S)·P(S) y
+// λ_FN·p(x|E)·P(E); su cruce es el umbral de mínimo riesgo. Se sombrean los errores.
+function widgetUmbral(raiz) {
+  const cv = raiz.querySelector('canvas'), ctx = cv.getContext('2d');
+  const muS = +raiz.dataset.mus, muE = +raiz.dataset.mue, s = +raiz.dataset.sigma;
+  const ent = { prev: raiz.querySelector('[name=prev]'), costo: raiz.querySelector('[name=costo]') };
+  const sal = n => raiz.querySelector(`[data-salida=${n}]`);
+  const fdp = (x, mu) => Math.exp(-0.5 * ((x - mu) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+  // Φ con la aproximación de Abramowitz y Stegun 26.2.17 (error < 7.5e-8)
+  const Phi = z => {
+    const t = 1 / (1 + 0.2316419 * Math.abs(z));
+    const p = t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+    const q = Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI) * p;
+    return z >= 0 ? 1 - q : q;
+  };
+  const xmin = muS - 4 * s, xmax = muE + 4 * s;
+
+  function dibuja() {
+    const prev = Math.pow(10, -2 + ent.prev.value / 1000 * Math.log10(50));   // 1 % … 50 %
+    const r = Math.pow(10, ent.costo.value / 1000 * Math.log10(20));         // 1 … 20
+    const u = (muS + muE) / 2 + s * s / (muE - muS) * Math.log((1 - prev) / (prev * r));
+    const sens = 1 - Phi((u - muE) / s), espec = Phi((u - muS) / s);
+    const riesgo = r * prev * (1 - sens) + (1 - prev) * (1 - espec);          // en unidades de λ_FP
+
+    sal('prev').textContent = (prev * 100 < 10 ? (prev * 100).toFixed(1) : Math.round(prev * 100)) + ' %';
+    sal('costo').textContent = r < 10 ? r.toFixed(1) + ' ×' : Math.round(r) + ' ×';
+    sal('umbral').textContent = u.toFixed(1);
+    sal('sens').textContent = Math.round(100 * sens) + ' %';
+    sal('espec').textContent = Math.round(100 * espec) + ' %';
+
+    const W = cv.width, H = cv.height, m = { l: 20, r: 20, t: 20, b: 60 };
+    const X = x => m.l + (x - xmin) / (xmax - xmin) * (W - m.l - m.r);
+    const gS = x => (1 - prev) * fdp(x, muS), gE = x => r * prev * fdp(x, muE);
+    let ymax = 0;
+    for (let x = xmin; x <= xmax; x += 0.5) ymax = Math.max(ymax, gS(x), gE(x));
+    const Y = y => H - m.b - y / ymax * (H - m.t - m.b) * 0.95;
+    ctx.clearRect(0, 0, W, H);
+
+    const area = (g, desde, hasta, color) => {
+      ctx.beginPath(); ctx.moveTo(X(desde), Y(0));
+      for (let x = desde; x <= hasta; x += 0.25) ctx.lineTo(X(x), Y(g(x)));
+      ctx.lineTo(X(hasta), Y(0)); ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+    };
+    area(gE, xmin, Math.min(u, xmax), 'rgba(220,38,38,0.28)');   // falsos negativos
+    area(gS, Math.max(u, xmin), xmax, 'rgba(37,99,235,0.28)');    // falsos positivos
+    const curva = (g, color) => {
+      ctx.beginPath();
+      for (let x = xmin; x <= xmax; x += 0.25) (x === xmin ? ctx.moveTo : ctx.lineTo).call(ctx, X(x), Y(g(x)));
+      ctx.strokeStyle = color; ctx.lineWidth = 5; ctx.stroke();
+    };
+    curva(gS, '#2563EB'); curva(gE, '#DC2626');
+    ctx.setLineDash([12, 8]); ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(X(u), m.t); ctx.lineTo(X(u), H - m.b); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = '#64748B'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(m.l, H - m.b); ctx.lineTo(W - m.r, H - m.b); ctx.stroke();
+    ctx.fillStyle = '#475569'; ctx.font = '26px "Source Sans 3", sans-serif'; ctx.textAlign = 'center';
+    for (let t = Math.ceil(xmin / 20) * 20; t <= xmax; t += 20) ctx.fillText(t, X(t), H - m.b + 34);
+  }
+  Object.values(ent).forEach(e => e.addEventListener('input', dibuja));
+  dibuja();
+}
+
+document.querySelectorAll('[data-widget="umbral"]').forEach(widgetUmbral);
+
+// --- roc: densidades a la izquierda, curva ROC a la derecha ------------------------------
+// Sanos N(muS, σ²), enfermos N(muE, σ²). El umbral u mueve el punto sobre la curva; la
+// separación cambia la curva entera. Nada aquí depende de la prevalencia.
+function widgetRoc(raiz) {
+  const cv = raiz.querySelector('canvas'), ctx = cv.getContext('2d');
+  const muS = +raiz.dataset.mus, s = +raiz.dataset.sigma;
+  const ent = { u: raiz.querySelector('[name=u]'), sep: raiz.querySelector('[name=sep]') };
+  const sal = n => raiz.querySelector(`[data-salida=${n}]`);
+  const fdp = (x, mu) => Math.exp(-0.5 * ((x - mu) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+  const Phi = z => {
+    const t = 1 / (1 + 0.2316419 * Math.abs(z));
+    const p = t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+    const q = Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI) * p;
+    return z >= 0 ? 1 - q : q;
+  };
+  const xmin = muS - 4 * s, xmax = muS + 64 + 4 * s;
+
+  function dibuja() {
+    const u = +ent.u.value, muE = muS + +ent.sep.value;
+    const sens = 1 - Phi((u - muE) / s), fpr = 1 - Phi((u - muS) / s);
+    const auc = Phi((muE - muS) / (s * Math.SQRT2));
+    sal('u').textContent = u;
+    sal('sep').textContent = (+ent.sep.value / s).toFixed(1) + ' σ';
+    sal('sens').textContent = Math.round(100 * sens) + ' %';
+    sal('espec').textContent = Math.round(100 * (1 - fpr)) + ' %';
+    sal('auc').textContent = auc.toFixed(3);
+
+    const W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = '26px "Source Sans 3", sans-serif'; ctx.fillStyle = '#475569';
+
+    // Panel izquierdo: densidades
+    const L = { x0: 20, x1: 600, y0: 30, y1: H - 60 };
+    const X = x => L.x0 + (x - xmin) / (xmax - xmin) * (L.x1 - L.x0);
+    const ymax = fdp(muS, muS) * 1.1;
+    const Y = y => L.y1 - y / ymax * (L.y1 - L.y0);
+    const area = (mu, desde, hasta, color) => {
+      ctx.beginPath(); ctx.moveTo(X(desde), Y(0));
+      for (let x = desde; x <= hasta; x += 0.5) ctx.lineTo(X(x), Y(fdp(x, mu)));
+      ctx.lineTo(X(hasta), Y(0)); ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+    };
+    area(muE, Math.max(u, xmin), xmax, 'rgba(220,38,38,0.25)');    // sensibilidad
+    area(muS, Math.max(u, xmin), xmax, 'rgba(37,99,235,0.30)');    // falsos positivos
+    for (const [mu, color] of [[muS, '#2563EB'], [muE, '#DC2626']]) {
+      ctx.beginPath();
+      for (let x = xmin; x <= xmax; x += 0.5) (x === xmin ? ctx.moveTo : ctx.lineTo).call(ctx, X(x), Y(fdp(x, mu)));
+      ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.stroke();
+    }
+    ctx.setLineDash([10, 7]); ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(X(u), L.y0); ctx.lineTo(X(u), L.y1); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = '#64748B'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(L.x0, L.y1); ctx.lineTo(L.x1, L.y1); ctx.stroke();
+    ctx.fillStyle = '#475569'; ctx.textAlign = 'center';
+    for (let t = Math.ceil(xmin / 20) * 20; t <= xmax; t += 20) ctx.fillText(t, X(t), L.y1 + 34);
+
+    // Panel derecho: ROC
+    const R = { x0: 690, x1: 1160, y0: 30, y1: 500 };
+    const RX = f => R.x0 + f * (R.x1 - R.x0), RY = t => R.y1 - t * (R.y1 - R.y0);
+    ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 2; ctx.strokeRect(R.x0, R.y0, R.x1 - R.x0, R.y1 - R.y0);
+    ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.moveTo(RX(0), RY(0)); ctx.lineTo(RX(1), RY(1)); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    for (let x = xmax + 20; x >= xmin - 20; x -= 0.5) {
+      const f = 1 - Phi((x - muS) / s), t = 1 - Phi((x - muE) / s);
+      (x === xmax + 20 ? ctx.moveTo : ctx.lineTo).call(ctx, RX(f), RY(t));
+    }
+    ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.beginPath(); ctx.arc(RX(fpr), RY(sens), 13, 0, 2 * Math.PI); ctx.fillStyle = '#DC2626'; ctx.fill();
+    ctx.fillStyle = '#475569'; ctx.textAlign = 'center';
+    ctx.fillText('1 − especificidad', (R.x0 + R.x1) / 2, R.y1 + 40);
+    ctx.save(); ctx.translate(R.x0 - 22, (R.y0 + R.y1) / 2); ctx.rotate(-Math.PI / 2);
+    ctx.fillText('sensibilidad', 0, 0); ctx.restore();
+  }
+  Object.values(ent).forEach(e => e.addEventListener('input', dibuja));
+  dibuja();
+}
+
+document.querySelectorAll('[data-widget="roc"]').forEach(widgetRoc);
 
 </script>
 </body>
