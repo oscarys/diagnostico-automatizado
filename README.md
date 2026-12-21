@@ -48,7 +48,8 @@ escriben con la [plantilla LaTeX](practicas/plantilla_reporte.zip) (súbela tal 
 ## Datos
 
 Los cuadernos descargan cada base de datos de su fuente original; si no hay conexión usan
-la copia de [`datos/`](datos/). Fuentes, licencias y forma de citar en
+la copia de [`datos/`](datos/). La excepción son los latidos de la MIT-BIH, que se leen ya
+procesados de `datos/`. Fuentes, licencias y forma de citar en
 [`datos/LEEME.md`](datos/LEEME.md).
 
 ## Licencia
