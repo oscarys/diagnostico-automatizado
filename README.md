@@ -1,4 +1,4 @@
-# Diagnóstico Automatizado I y Laboratorio (IB039)
+# Diagnóstico Automatizado I (IB039)
 
 **Universidad Iberoamericana Ciudad de México · Ingeniería Biomédica · Primavera 2027**
 Profesores: Oscar Yáñez Suárez y Erik René Bojorges Valdez
