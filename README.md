@@ -65,8 +65,12 @@ sesiones, prácticas, proyectos y criterios de evaluación.
 
 </details>
 
+## Proyectos
+
+* **[Proyecto 1 · Diagnóstico interpretable](proyectos/proyecto1_diagnostico_interpretable.pdf)** — semanas 4 a 8, 10 % de la calificación final
+
 Todos los archivos están también en las carpetas [`presentaciones/`](presentaciones/),
-[`cuadernos/`](cuadernos/) y [`practicas/`](practicas/).
+[`cuadernos/`](cuadernos/), [`practicas/`](practicas/) y [`proyectos/`](proyectos/).
 
 ## Datos
 
