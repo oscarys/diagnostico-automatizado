@@ -6,49 +6,67 @@ Profesores: Oscar Yáñez Suárez y Erik René Bojorges Valdez
 Materiales del curso: aprendizaje automático para el diagnóstico asistido por computadora,
 con bases de datos clínicas reales.
 
-## Guía del curso
+**[Guía del curso (PDF)](guia/guia_diagnostico_automatizado.pdf)**: calendario de las 48
+sesiones, prácticas, proyectos y criterios de evaluación.
 
-[guia/guia_diagnostico_automatizado.pdf](guia/guia_diagnostico_automatizado.pdf): calendario
-de las 48 sesiones, prácticas, proyectos y criterios de evaluación.
+## Cómo usar los materiales
 
-## Cuadernos
+* **Presentaciones**: se abren en el navegador. Flechas o espacio para avanzar,
+  **F** pantalla completa; para imprimir, Ctrl+P.
+* **Cuadernos**: se ejecutan en **Google Colab** con el botón *Abrir en Colab* de la primera
+  celda. Guarda una copia en tu Drive (*Archivo → Guardar una copia en Drive*) antes de
+  trabajar.
+* **Prácticas**: enunciado en PDF y cuaderno inicial. Los reportes se escriben con la
+  [plantilla LaTeX](practicas/plantilla_reporte.zip) (súbela tal cual a Overleaf).
 
-Todos los cuadernos se ejecutan en **Google Colab**: abre el cuaderno en
-[`cuadernos/`](cuadernos/) y usa el botón *Abrir en Colab* de la primera celda. Guarda una
-copia en tu Drive (*Archivo → Guardar una copia en Drive*) antes de trabajar.
+## Materiales por semana
 
-| Semana · sesión | Cuaderno |
-|---|---|
-| 1 · 1 | [Primer contacto: Colab y un primer clasificador](cuadernos/c01_primer_contacto_alumno.ipynb) |
-| 1 · 2 | [Python para datos clínicos](cuadernos/c02_python_datos_clinicos_alumno.ipynb) |
-| 2 · 1 | [Teorema de Bayes en diagnóstico](cuadernos/c03_bayes_diagnostico_alumno.ipynb) |
-| 2 · 2 | [Costos, máxima verosimilitud y Naïve Bayes](cuadernos/c04_costos_verosimilitud_naive_bayes_alumno.ipynb) |
-| 3 · 1 | [Bases de datos públicas para diagnóstico](cuadernos/c05_bases_publicas_alumno.ipynb) |
-| 3 · 2 | [Estrategias de validación](cuadernos/c06_estrategias_validacion_alumno.ipynb) |
+<details>
+<summary><b>Semana 1</b> — Bienvenida — el diagnóstico como problema de datos · Python para datos clínicos · Práctica 1</summary>
 
-## Presentaciones
-
-| Semana · sesión | Presentación |
-|---|---|
-| 1 · 1 | [Diagnóstico Automatizado I: bienvenida](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem01_s1.html) |
-| 1 · 2 | [Python para datos clínicos](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem01_s2.html) |
-| 2 · 1 | [Teorema de Bayes en diagnóstico](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem02_s1.html) |
-| 2 · 2 | [Decidir con costos y estimar con datos](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem02_s2.html) |
-| 3 · 1 | [Bases de datos públicas para diagnóstico](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem03_s1.html) |
-| 3 · 2 | [¿Qué tan bien funciona? Estrategias de validación](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem03_s2.html) |
-
-Teclas: flechas o espacio para avanzar, **F** pantalla completa. Para imprimir, Ctrl+P.
-
-## Prácticas de laboratorio
-
-Cada práctica tiene un enunciado en PDF y un cuaderno inicial para Colab. Los reportes se
-escriben con la [plantilla LaTeX](practicas/plantilla_reporte.zip) (súbela tal cual a Overleaf).
-
-| Práctica | Enunciado | Cuaderno inicial |
+| Sesión | Tema | Materiales |
 |---|---|---|
-| 1 · Mirando los datos | [PDF](practicas/p01_mirando_los_datos.pdf) | [cuaderno](practicas/p01_mirando_los_datos_alumno.ipynb) |
-| 2 · Un clasificador bayesiano desde cero | [PDF](practicas/p02_naive_bayes_desde_cero.pdf) | [cuaderno](practicas/p02_naive_bayes_desde_cero_alumno.ipynb) |
-| 3 · Particionar sin hacer trampa | [PDF](practicas/p03_particionar_sin_trampa.pdf) | [cuaderno](practicas/p03_particionar_sin_trampa_alumno.ipynb) |
+| 1 | Bienvenida — el diagnóstico como problema de datos | [presentación](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem01_s1.html) · [cuaderno](cuadernos/c01_primer_contacto_alumno.ipynb) |
+| 2 | Python para datos clínicos | [presentación](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem01_s2.html) · [cuaderno](cuadernos/c02_python_datos_clinicos_alumno.ipynb) |
+| 3 | Práctica 1 · Mirando los datos | [enunciado PDF](practicas/p01_mirando_los_datos.pdf) · [cuaderno inicial](practicas/p01_mirando_los_datos_alumno.ipynb) |
+
+</details>
+
+<details>
+<summary><b>Semana 2</b> — Teorema de Bayes en diagnóstico · Decidir con costos y estimar con datos · Práctica 2</summary>
+
+| Sesión | Tema | Materiales |
+|---|---|---|
+| 1 | Teorema de Bayes en diagnóstico | [presentación](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem02_s1.html) · [cuaderno](cuadernos/c03_bayes_diagnostico_alumno.ipynb) |
+| 2 | Decidir con costos y estimar con datos | [presentación](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem02_s2.html) · [cuaderno](cuadernos/c04_costos_verosimilitud_naive_bayes_alumno.ipynb) |
+| 3 | Práctica 2 · Un clasificador bayesiano desde cero | [enunciado PDF](practicas/p02_naive_bayes_desde_cero.pdf) · [cuaderno inicial](practicas/p02_naive_bayes_desde_cero_alumno.ipynb) |
+
+</details>
+
+<details>
+<summary><b>Semana 3</b> — Bases de datos públicas para diagnóstico · ¿Qué tan bien funciona? Estrategias de validación · Práctica 3</summary>
+
+| Sesión | Tema | Materiales |
+|---|---|---|
+| 1 | Bases de datos públicas para diagnóstico | [presentación](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem03_s1.html) · [cuaderno](cuadernos/c05_bases_publicas_alumno.ipynb) |
+| 2 | ¿Qué tan bien funciona? Estrategias de validación | [presentación](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem03_s2.html) · [cuaderno](cuadernos/c06_estrategias_validacion_alumno.ipynb) |
+| 3 | Práctica 3 · Particionar sin hacer trampa | [enunciado PDF](practicas/p03_particionar_sin_trampa.pdf) · [cuaderno inicial](practicas/p03_particionar_sin_trampa_alumno.ipynb) |
+
+</details>
+
+<details open>
+<summary><b>Semana 4</b> — Matriz de confusión e índices de desempeño · La curva ROC · Práctica 4</summary>
+
+| Sesión | Tema | Materiales |
+|---|---|---|
+| 1 | Matriz de confusión e índices de desempeño | [presentación](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem04_s1.html) · [cuaderno](cuadernos/c07_matriz_confusion_alumno.ipynb) |
+| 2 | La curva ROC | [presentación](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem04_s2.html) · [cuaderno](cuadernos/c08_curva_roc_alumno.ipynb) |
+| 3 | Práctica 4 · Evaluar el clasificador propio | [enunciado PDF](practicas/p04_evaluar_clasificador.pdf) · [cuaderno inicial](practicas/p04_evaluar_clasificador_alumno.ipynb) |
+
+</details>
+
+Todos los archivos están también en las carpetas [`presentaciones/`](presentaciones/),
+[`cuadernos/`](cuadernos/) y [`practicas/`](practicas/).
 
 ## Datos
 
