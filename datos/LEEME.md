@@ -69,13 +69,18 @@ un cero significa «no se midió». Descubrirlo y decidir qué hacer es parte de
 | diabetes | Outcome | 1 diabetes, 0 no |
 
 * Fuente: National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK); donada al
-  UCI Machine Learning Repository por V. Sigillito (1990). Copia tomada de Kaggle; también en
-  OpenML (dataset 37), que es la fuente que el cuaderno intenta primero.
+  UCI Machine Learning Repository por V. Sigillito (1990).
+  * Copia tomada de Kaggle: https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database
+  * También en OpenML, que es la fuente que el cuaderno intenta primero:
+    https://www.openml.org/d/37
+  * No confundir con *Diabetes prediction dataset* de Kaggle (100 000 registros, con HbA1c y
+    tabaquismo): es otra base.
 * Licencia: el archivo original no declara una licencia explícita; se distribuye aquí sólo con
   fines docentes y citando su origen.
 * Cita: Smith, J. W., Everhart, J. E., Dickson, W. C., Knowler, W. C. y Johannes, R. S. (1988).
   Using the ADAP learning algorithm to forecast the onset of diabetes mellitus. *Proceedings of
   the Annual Symposium on Computer Application in Medical Care*, 261–265.
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC2245318/
 
 ## mitbih_latidos.csv.gz — Latidos de la MIT-BIH Arrhythmia Database
 
