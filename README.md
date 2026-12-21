@@ -23,6 +23,8 @@ copia en tu Drive (*Archivo → Guardar una copia en Drive*) antes de trabajar.
 | 1 · 2 | [Python para datos clínicos](cuadernos/c02_python_datos_clinicos_alumno.ipynb) |
 | 2 · 1 | [Teorema de Bayes en diagnóstico](cuadernos/c03_bayes_diagnostico_alumno.ipynb) |
 | 2 · 2 | [Costos, máxima verosimilitud y Naïve Bayes](cuadernos/c04_costos_verosimilitud_naive_bayes_alumno.ipynb) |
+| 3 · 1 | [Bases de datos públicas para diagnóstico](cuadernos/c05_bases_publicas_alumno.ipynb) |
+| 3 · 2 | [Estrategias de validación](cuadernos/c06_estrategias_validacion_alumno.ipynb) |
 
 ## Presentaciones
 
@@ -32,6 +34,8 @@ copia en tu Drive (*Archivo → Guardar una copia en Drive*) antes de trabajar.
 | 1 · 2 | [Python para datos clínicos](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem01_s2.html) |
 | 2 · 1 | [Teorema de Bayes en diagnóstico](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem02_s1.html) |
 | 2 · 2 | [Decidir con costos y estimar con datos](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem02_s2.html) |
+| 3 · 1 | [Bases de datos públicas para diagnóstico](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem03_s1.html) |
+| 3 · 2 | [¿Qué tan bien funciona? Estrategias de validación](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem03_s2.html) |
 
 Teclas: flechas o espacio para avanzar, **F** pantalla completa. Para imprimir, Ctrl+P.
 
@@ -44,6 +48,7 @@ escriben con la [plantilla LaTeX](practicas/plantilla_reporte.zip) (súbela tal 
 |---|---|---|
 | 1 · Mirando los datos | [PDF](practicas/p01_mirando_los_datos.pdf) | [cuaderno](practicas/p01_mirando_los_datos_alumno.ipynb) |
 | 2 · Un clasificador bayesiano desde cero | [PDF](practicas/p02_naive_bayes_desde_cero.pdf) | [cuaderno](practicas/p02_naive_bayes_desde_cero_alumno.ipynb) |
+| 3 · Particionar sin hacer trampa | [PDF](practicas/p03_particionar_sin_trampa.pdf) | [cuaderno](practicas/p03_particionar_sin_trampa_alumno.ipynb) |
 
 ## Datos
 
