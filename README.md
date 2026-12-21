@@ -22,6 +22,7 @@ copia en tu Drive (*Archivo → Guardar una copia en Drive*) antes de trabajar.
 | 1 · 1 | [Primer contacto: Colab y un primer clasificador](cuadernos/c01_primer_contacto_alumno.ipynb) |
 | 1 · 2 | [Python para datos clínicos](cuadernos/c02_python_datos_clinicos_alumno.ipynb) |
 | 2 · 1 | [Teorema de Bayes en diagnóstico](cuadernos/c03_bayes_diagnostico_alumno.ipynb) |
+| 2 · 2 | [Costos, máxima verosimilitud y Naïve Bayes](cuadernos/c04_costos_verosimilitud_naive_bayes_alumno.ipynb) |
 
 ## Presentaciones
 
@@ -30,6 +31,7 @@ copia en tu Drive (*Archivo → Guardar una copia en Drive*) antes de trabajar.
 | 1 · 1 | [Diagnóstico Automatizado I: bienvenida](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem01_s1.html) |
 | 1 · 2 | [Python para datos clínicos](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem01_s2.html) |
 | 2 · 1 | [Teorema de Bayes en diagnóstico](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem02_s1.html) |
+| 2 · 2 | [Decidir con costos y estimar con datos](https://oscarys.github.io/diagnostico-automatizado/presentaciones/sem02_s2.html) |
 
 Teclas: flechas o espacio para avanzar, **F** pantalla completa. Para imprimir, Ctrl+P.
 
@@ -41,6 +43,7 @@ escriben con la [plantilla LaTeX](practicas/plantilla_reporte.zip) (súbela tal 
 | Práctica | Enunciado | Cuaderno inicial |
 |---|---|---|
 | 1 · Mirando los datos | [PDF](practicas/p01_mirando_los_datos.pdf) | [cuaderno](practicas/p01_mirando_los_datos_alumno.ipynb) |
+| 2 · Un clasificador bayesiano desde cero | [PDF](practicas/p02_naive_bayes_desde_cero.pdf) | [cuaderno](practicas/p02_naive_bayes_desde_cero_alumno.ipynb) |
 
 ## Datos
 
