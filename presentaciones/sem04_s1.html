@@ -147,7 +147,7 @@ body.con-notas .lamina.activa .notas { display: block; position: absolute; left:
 <li><strong>Sensibilidad, especificidad, VPP, VPN</strong></li>
 <li>Cuáles cambian con la <strong>prevalencia</strong></li>
 <li>Cuándo la <strong>exactitud</strong> engaña</li>
-</ul><div class="notas"><p>La semana pasada aprendimos a estimar honestamente; casi siempre estimamos exactitud. Hoy desarmamos ese número. Toda la sesión: Naïve Bayes en Cleveland, ocho rasgos, validación cruzada de 10 pliegues.</p></div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>1 / 12</span></div></section>
+</ul><div class="notas"><p>La semana pasada aprendimos a estimar honestamente; casi siempre estimamos exactitud. Hoy desarmamos ese número. Toda la sesión: Naïve Bayes en Cleveland, ocho rasgos, validación cruzada de 10 pliegues.</p></div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>1 / 13</span></div></section>
 <section class="lamina "><h2>La matriz de confusión</h2><div class="cuerpo">
 <div class="figura"><svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 628.2 291.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
@@ -928,16 +928,15 @@ z
  </defs>
 </svg>
 </div>
-<div class="pie-figura">Naïve Bayes en Cleveland: una predicción por paciente, de la validación cruzada</div></div><div class="notas"><p>Cada paciente cae en exactamente una celda. Recordar que estas predicciones salen de la validación cruzada: cada paciente fue predicho cuando no estaba en entrenamiento.</p></div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>2 / 12</span></div></section>
+<div class="pie-figura">Naïve Bayes en Cleveland: una predicción por paciente, de la validación cruzada</div></div><div class="notas"><p>Cada paciente cae en exactamente una celda. Recordar que estas predicciones salen de la validación cruzada: cada paciente fue predicho cuando no estaba en entrenamiento.</p></div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>2 / 13</span></div></section>
 <section class="lamina "><h2>Dos índices dentro de cada clase</h2><div class="cuerpo">
 <p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">sensibilidad</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:2em;"></span><span class="mord text"><span class="mord">especificidad</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
 <ul>
 <li><strong>Sensibilidad</strong>: de los <strong>enfermos</strong>, ¿a cuántos detecta?</li>
 <li><strong>Especificidad</strong>: de los <strong>sanos</strong>, ¿a cuántos deja ir?</li>
 <li>Cada uno usa <strong>una sola fila</strong> de la matriz: no les importa cuántos enfermos hay</li>
-</ul>
-<div class="caja"><p>En aprendizaje automático la sensibilidad se llama <em>recall</em>.</p></div></div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>3 / 12</span></div></section>
-<section class="lamina clicker"><div class="numero">Pregunta 1 de 3 · clicker</div><h2>Sensibilidad desde la matriz</h2><div class="botones"><div class="boton" style="background:var(--rojo)">A</div><div class="boton" style="background:var(--verde)">B</div><div class="boton" style="background:var(--azul)">C</div><div class="boton" style="background:var(--amarillo)">D</div></div><div class="pasos"><b>1.</b> vota solo · <b>2.</b> discute con tu vecino · <b>3.</b> vuelve a votar</div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>4 / 12</span></div></section>
+</ul></div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>3 / 13</span></div></section>
+<section class="lamina clicker"><div class="numero">Pregunta 1 de 3 · clicker</div><h2>Sensibilidad desde la matriz</h2><div class="botones"><div class="boton" style="background:var(--rojo)">A</div><div class="boton" style="background:var(--verde)">B</div><div class="boton" style="background:var(--azul)">C</div><div class="boton" style="background:var(--amarillo)">D</div></div><div class="pasos"><b>1.</b> vota solo · <b>2.</b> discute con tu vecino · <b>3.</b> vuelve a votar</div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>4 / 13</span></div></section>
 <section class="lamina "><h2>Dos índices que miran la predicción</h2><div class="cuerpo">
 <p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">VPP</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:2em;"></span><span class="mord text"><span class="mord">VPN</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.1297em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
 <ul>
@@ -945,7 +944,45 @@ z
 <li><strong>VPN</strong>: si dice <strong>sano</strong>, ¿qué tan probable es que lo esté?</li>
 <li>Cada uno usa <strong>una columna</strong>: mezcla enfermos y sanos</li>
 </ul>
-<div class="caja"><p>Es la pregunta que hace el paciente. En aprendizaje automático, el VPP se llama <em>precision</em>.</p></div></div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>5 / 12</span></div></section>
+<div class="caja"><p>Es la pregunta que hace el paciente.</p></div></div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>5 / 13</span></div></section>
+<section class="lamina "><h2>Los mismos números, otros nombres</h2><div class="cuerpo">
+<table>
+<thead>
+<tr>
+<th>En este curso</th>
+<th>En inglés</th>
+<th>También se traduce</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sensibilidad</td>
+<td>sensitivity, <em>recall</em>, TPR</td>
+<td>exhaustividad</td>
+</tr>
+<tr>
+<td>especificidad</td>
+<td>specificity, TNR</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1 − especificidad</td>
+<td>false positive rate, FPR</td>
+<td>tasa de falsos positivos</td>
+</tr>
+<tr>
+<td>VPP</td>
+<td>PPV, <em>precision</em></td>
+<td>precisión</td>
+</tr>
+<tr>
+<td>exactitud</td>
+<td>accuracy</td>
+<td>a veces, «precisión»</td>
+</tr>
+</tbody>
+</table>
+<div class="caja"><p>Usamos los nombres <strong>clínicos</strong>. «Precisión» es ambigua: puede ser el VPP, la exactitud o la repetibilidad de una medición.</p></div></div><div class="notas"><p>scikit-learn usa los nombres en inglés: recall_score es la sensibilidad, precision_score el VPP. La tabla completa está en el cuaderno 07.</p></div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>6 / 13</span></div></section>
 <section class="lamina "><h2>El VPP depende de la prevalencia</h2><div class="cuerpo">
 <div class="figura"><svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 783.015312 257.778872" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
@@ -2009,7 +2046,7 @@ z
 </div>
 <div class="pie-figura">Con la sensibilidad y la especificidad de Cleveland</div>
 
-<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">VPP</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0575em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1215em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">sens</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">espec</span></span><span class="mclose">)</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">sens</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p></div><div class="notas"><p>Es el teorema de Bayes de la semana 2. El modelo es el mismo; cambian los pacientes que llegan.</p></div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>6 / 12</span></div></section>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">VPP</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:2.0575em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1215em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">sens</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord text"><span class="mord">espec</span></span><span class="mclose">)</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">sens</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p></div><div class="notas"><p>Es el teorema de Bayes de la semana 2. El modelo es el mismo; cambian los pacientes que llegan.</p></div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>7 / 13</span></div></section>
 <section class="lamina "><h2>Mil pacientes</h2>
 <div class="mil" data-widget="mil">
   <div><canvas width="1000" height="625"></canvas>
@@ -2024,8 +2061,8 @@ z
     <div class="resultado"><div>VPP<b data-salida="vpp"></b></div>
                            <div>VPN<b data-salida="vpn"></b></div></div>
   </div>
-</div><div class="notas"><p>Poner sensibilidad 78 % y especificidad 82 %. Mover la prevalencia de 46 % a 5 %: el bloque rojo se encoge y el azul de falsos positivos casi no cambia.</p></div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>7 / 12</span></div></section>
-<section class="lamina clicker"><div class="numero">Pregunta 2 de 3 · clicker</div><h2>El mismo modelo, otra población</h2><div class="botones"><div class="boton" style="background:var(--rojo)">A</div><div class="boton" style="background:var(--verde)">B</div><div class="boton" style="background:var(--azul)">C</div><div class="boton" style="background:var(--amarillo)">D</div></div><div class="pasos"><b>1.</b> vota solo · <b>2.</b> discute con tu vecino · <b>3.</b> vuelve a votar</div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>8 / 12</span></div></section>
+</div><div class="notas"><p>Poner sensibilidad 78 % y especificidad 82 %. Mover la prevalencia de 46 % a 5 %: el bloque rojo se encoge y el azul de falsos positivos casi no cambia.</p></div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>8 / 13</span></div></section>
+<section class="lamina clicker"><div class="numero">Pregunta 2 de 3 · clicker</div><h2>El mismo modelo, otra población</h2><div class="botones"><div class="boton" style="background:var(--rojo)">A</div><div class="boton" style="background:var(--verde)">B</div><div class="boton" style="background:var(--azul)">C</div><div class="boton" style="background:var(--amarillo)">D</div></div><div class="pasos"><b>1.</b> vota solo · <b>2.</b> discute con tu vecino · <b>3.</b> vuelve a votar</div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>9 / 13</span></div></section>
 <section class="lamina "><h2>Cuando la exactitud engaña</h2><div class="cuerpo">
 <div class="figura"><svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900.016523 306.474672" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
@@ -3042,8 +3079,8 @@ z
 <ul>
 <li>«Siempre normal» tiene <strong>93 %</strong> de exactitud y <strong>no detecta nada</strong></li>
 <li><strong>Exactitud balanceada</strong> = (sens + espec) / 2: da el mismo peso a cada clase</li>
-</ul></div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>9 / 12</span></div></section>
-<section class="lamina clicker"><div class="numero">Pregunta 3 de 3 · clicker</div><h2>Exactitud de «siempre normal»</h2><div class="botones"><div class="boton" style="background:var(--rojo)">A</div><div class="boton" style="background:var(--verde)">B</div><div class="boton" style="background:var(--azul)">C</div><div class="boton" style="background:var(--amarillo)">D</div></div><div class="pasos"><b>1.</b> vota solo · <b>2.</b> discute con tu vecino · <b>3.</b> vuelve a votar</div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>10 / 12</span></div></section>
+</ul></div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>10 / 13</span></div></section>
+<section class="lamina clicker"><div class="numero">Pregunta 3 de 3 · clicker</div><h2>Exactitud de «siempre normal»</h2><div class="botones"><div class="boton" style="background:var(--rojo)">A</div><div class="boton" style="background:var(--verde)">B</div><div class="boton" style="background:var(--azul)">C</div><div class="boton" style="background:var(--amarillo)">D</div></div><div class="pasos"><b>1.</b> vota solo · <b>2.</b> discute con tu vecino · <b>3.</b> vuelve a votar</div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>11 / 13</span></div></section>
 <section class="lamina "><h2>¿Qué reportar?</h2><div class="cuerpo">
 <table>
 <thead>
@@ -3066,7 +3103,7 @@ z
 <td>exactitud balanceada, nunca sólo exactitud</td>
 </tr>
 </tbody>
-</table></div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>11 / 12</span></div></section>
+</table></div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>12 / 13</span></div></section>
 <section class="lamina "><h2>Para llevar</h2><div class="cuerpo">
 <ul>
 <li>La <strong>matriz de confusión</strong> es la fuente de todos los índices</li>
@@ -3074,7 +3111,7 @@ z
 <li>Un VPP publicado no es el VPP de <strong>tu</strong> población</li>
 <li>Con clases desbalanceadas, la exactitud premia ignorar la clase rara</li>
 </ul>
-<div class="caja"><p><strong>Cuaderno 07</strong> en clase · Todos estos números dependen del <strong>umbral</strong>: la próxima sesión los vemos todos a la vez en la curva ROC.</p></div></div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>12 / 12</span></div></section>
+<div class="caja"><p><strong>Cuaderno 07</strong> en clase · Todos estos números dependen del <strong>umbral</strong>: la próxima sesión los vemos todos a la vez en la curva ROC.</p></div></div><div class="pie"><span>Diagnóstico Automatizado · Semana 4 · Sesión 1</span><span>13 / 13</span></div></section>
 </div>
 <div id="avance"></div>
 <script>
